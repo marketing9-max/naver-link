@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이동 중…</title>
+<style>
+  html,body{height:100%;margin:0}
+  body{display:flex;flex-direction:column;align-items:center;justify-content:center;
+       font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+       background:#03c75a;color:#fff;text-align:center;padding:24px}
+  .msg{font-size:16px;opacity:.95;line-height:1.5}
+  .spin{margin:20px auto 0;width:26px;height:26px;border:3px solid rgba(255,255,255,.4);
+        border-top-color:#fff;border-radius:50%;animation:s 1s linear infinite}
+  @keyframes s{to{transform:rotate(360deg)}}
+  a{color:#fff;margin-top:22px;font-size:14px}
+</style>
+</head>
+<body>
+  <div class="msg">네이버로 이동 중입니다…</div>
+  <div class="spin"></div>
+  <a id="manual" href="#">안 열리면 여기를 눌러주세요</a>
+<script>
+(function () {
+  var BASE = "https://mkt.shopping.naver.com/link/6a26509f0255da44e9cd20c8";
+  var qs = window.location.search;
+  var WEB = qs ? (BASE + qs) : BASE;
+  var enc = encodeURIComponent(WEB);
+  var appScheme = "naversearchapp://inappbrowser?url=" + enc + "&target=new&version=6";
+  var ua = navigator.userAgent.toLowerCase();
+  var isAndroid = ua.indexOf("android") > -1;
+  var isIOS = /iphone|ipad|ipod/.test(ua);
+  function intentUrl() {
+    return "intent://inappbrowser?url=" + enc + "&target=new&version=6" +
+      "#Intent;scheme=naversearchapp;package=com.nhn.android.search;" +
+      "S.browser_fallback_url=" + encodeURIComponent(WEB) + ";end";
+  }
+  function go() {
+    if (isAndroid) { location.href = intentUrl(); }
+    else if (isIOS) {
+      var t = setTimeout(function () { location.href = WEB; }, 1500);
+      document.addEventListener("visibilitychange", function () { if (document.hidden) clearTimeout(t); });
+      window.addEventListener("pagehide", function () { clearTimeout(t); });
+      location.href = appScheme;
+    } else { location.href = WEB; }
+  }
+  document.getElementById("manual").addEventListener("click", function (e) { e.preventDefault(); go(); });
+  go();
+})();
+</script>
+</body>
+</html>

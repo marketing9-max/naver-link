@@ -3,23 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>이동 중…</title>
+<title>하카 공식스토어</title>
 <style>
+  :root{--green:#03c75a;--green-d:#02b350;--bg:#ffffff;--ink:#17211b;--sub:#5c6b62}
+  @media (prefers-color-scheme:dark){:root{--bg:#0f1712;--ink:#eaf2ed;--sub:#9db0a4}}
+  *{box-sizing:border-box}
   html,body{height:100%;margin:0}
-  body{display:flex;flex-direction:column;align-items:center;justify-content:center;
-       font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-       background:#03c75a;color:#fff;text-align:center;padding:24px}
-  .msg{font-size:16px;opacity:.95;line-height:1.5}
-  .spin{margin:20px auto 0;width:26px;height:26px;border:3px solid rgba(255,255,255,.4);
-        border-top-color:#fff;border-radius:50%;animation:s 1s linear infinite}
-  @keyframes s{to{transform:rotate(360deg)}}
-  a{color:#fff;margin-top:22px;font-size:14px}
+  body{background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    display:flex;align-items:center;justify-content:center;padding:24px;line-height:1.6}
+  .box{width:100%;max-width:380px;text-align:center}
+  .mark{width:56px;height:56px;border-radius:16px;background:var(--green);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:28px;margin:0 auto 20px}
+  h1{font-size:21px;margin:0 0 10px;letter-spacing:-.3px}
+  p{margin:0 0 28px;color:var(--sub);font-size:14.5px}
+  .btn{display:block;width:100%;background:var(--green);color:#fff;text-decoration:none;
+    font-weight:700;font-size:16px;padding:17px;border:none;border-radius:13px;cursor:pointer}
+  .btn:active{background:var(--green-d)}
+  .btn:focus-visible{outline:3px solid rgba(3,199,90,.45);outline-offset:2px}
+  .note{margin-top:16px;font-size:12.5px;color:var(--sub)}
 </style>
 </head>
 <body>
-  <div class="msg">네이버로 이동 중입니다…</div>
-  <div class="spin"></div>
-  <a id="manual" href="#">안 열리면 여기를 눌러주세요</a>
+  <div class="box">
+    <div class="mark">N</div>
+    <h1>하카 공식스토어</h1>
+    <p>아래 버튼을 누르면 네이버에서 상품을 볼 수 있어요.<br>네이버 앱이 있으면 앱에서 바로 열립니다.</p>
+    <button class="btn" id="go" type="button">네이버에서 상품 보기 →</button>
+    <p class="note">버튼을 눌러 이동해 주세요.</p>
+  </div>
 <script>
 (function () {
   var BASE = "https://mkt.shopping.naver.com/link/6a26509f0255da44e9cd20c8";
@@ -35,17 +47,18 @@
       "#Intent;scheme=naversearchapp;package=com.nhn.android.search;" +
       "S.browser_fallback_url=" + encodeURIComponent(WEB) + ";end";
   }
-  function go() {
-    if (isAndroid) { location.href = intentUrl(); }
-    else if (isIOS) {
+  document.getElementById("go").addEventListener("click", function () {
+    if (isAndroid) {
+      location.href = intentUrl();
+    } else if (isIOS) {
       var t = setTimeout(function () { location.href = WEB; }, 1500);
       document.addEventListener("visibilitychange", function () { if (document.hidden) clearTimeout(t); });
       window.addEventListener("pagehide", function () { clearTimeout(t); });
       location.href = appScheme;
-    } else { location.href = WEB; }
-  }
-  document.getElementById("manual").addEventListener("click", function (e) { e.preventDefault(); go(); });
-  go();
+    } else {
+      location.href = WEB;
+    }
+  });
 })();
 </script>
 </body>
